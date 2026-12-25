@@ -2,7 +2,7 @@
 
 ### Inventory & Sales Management System with Business Intelligence Dashboard
 
-GreenLeaf Grocers is a comprehensive grocery store management solution built using Python and Flask, with an interactive Streamlit analytics dashboard.
+GreenLeaf Grocers is a comprehensive grocery store management solution built using Python and Flask, integrated with an interactive Streamlit analytics dashboard.
 
 The system helps manage products, inventory, suppliers, billing, sales reports, and business performance through interactive visualizations and data-driven insights.
 
@@ -137,7 +137,7 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Open:
+Open in browser:
 
 ```text
 http://127.0.0.1:5000
@@ -171,7 +171,7 @@ The project uses SQLite and Flask-SQLAlchemy to manage:
 - Sales
 - Sale Items
 
-The Streamlit dashboard reads the database to generate business insights and visual reports.
+The Streamlit dashboard reads project data to generate business insights and visual reports.
 
 The deployed dashboard currently uses sample project data.
 

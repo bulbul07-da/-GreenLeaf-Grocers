@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Receipt - GreenLeaf Grocers</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f4;
+            color: #26352b;
+            padding: 30px 15px;
+        }
+
+        .receipt {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #176b3a;
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #176b3a;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .receipt-title {
+            text-align: center;
+            color: #176b3a;
+            margin-bottom: 25px;
+        }
+
+        .bill-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            background: #f4f8f4;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .bill-details p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 450px;
+        }
+
+        th {
+            background: #e5f1e8;
+            color: #176b3a;
+            padding: 13px;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #e8eee9;
+        }
+
+        .total-section {
+            margin-top: 25px;
+            text-align: right;
+            padding: 20px;
+            background: #f4f8f4;
+            border-radius: 8px;
+        }
+
+        .total-section h2 {
+            color: #176b3a;
+        }
+
+        .thank-you {
+            text-align: center;
+            margin-top: 30px;
+            color: #176b3a;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .print-btn {
+            background: #176b3a;
+            color: white;
+        }
+
+        .new-bill-btn {
+            background: #e3eee5;
+            color: #176b3a;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .receipt {
+                box-shadow: none;
+                max-width: 100%;
+                padding: 15px;
+            }
+
+            .actions {
+                display: none;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .receipt {
+                padding: 20px;
+            }
+
+            .bill-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <div class="header">
+        <h1>🌿 GreenLeaf Grocers</h1>
+        <p>Inventory & Sales Management System</p>
+    </div>
+
+    <h2 class="receipt-title">Customer Bill Receipt</h2>
+
+    <div class="bill-details">
+        <p><strong>Bill ID:</strong> {{ sale.sale_id }}</p>
+        <p><strong>Date:</strong> {{ sale.sale_date }}</p>
+        <p><strong>Time:</strong> {{ sale.sale_time }}</p>
+        <p><strong>Status:</strong> Completed</p>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item, product in items %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ "%.2f"|format(item.price) }}</td>
+                    <td>₹{{ "%.2f"|format(item.price * item.quantity) }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="total-section">
+        <h2>Final Amount: ₹{{ "%.2f"|format(sale.total_amount) }}</h2>
+    </div>
+
+    <div class="thank-you">
+        Thank you for shopping with GreenLeaf Grocers!
+    </div>
+
+    <div class="actions">
+        <button onclick="window.print()" class="btn print-btn">
+            Print Receipt
+        </button>
+
+        <a href="{{ url_for('billing.create_bill') }}"
+           class="btn new-bill-btn">
+            Create New Bill
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

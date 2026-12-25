@@ -17,170 +17,178 @@ st.markdown("""
 <style>
 .stApp {
     background:
-        radial-gradient(circle at 85% 5%, rgba(18, 90, 53, 0.28), transparent 28%),
-        radial-gradient(circle at 5% 90%, rgba(12, 65, 39, 0.18), transparent 30%),
-        #070b09;
-    color: #f2f7f3;
+        radial-gradient(ellipse at top right, #123b2c 0%, transparent 45%),
+        linear-gradient(135deg, #050807, #0b1510 55%, #07100b);
+    color: #e8f5ed;
 }
 
 .block-container {
     padding-top: 2rem;
     padding-bottom: 2rem;
-    max-width: 1500px;
 }
 
-h1, h2, h3 {
-    color: #f4fff7 !important;
-    font-weight: 700;
+h1, h2, h3, h4, p, label,
+[data-testid="stMarkdownContainer"] {
+    color: #e8f5ed;
 }
 
-p, label, span {
-    color: #c1d0c6;
+h1 {
+    font-weight: 800;
+    letter-spacing: -1px;
 }
 
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #101a15, #070b09);
-    border-right: 1px solid #1e4933;
+    background: linear-gradient(180deg, #09150f, #050a07);
+    border-right: 1px solid #1d7047;
 }
 
-[data-testid="stSidebar"] h1,
-[data-testid="stSidebar"] h2 {
-    color: #50ed91 !important;
+[data-testid="stSidebar"] * {
+    color: #d9f5e3 !important;
+}
+
+[data-testid="stMetric"] {
+    background: linear-gradient(145deg, #14271e, #0b1510);
+    border: 1px solid #236b45;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 0 18px rgba(0,255,128,0.10);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #91b7a0 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #5cff9b !important;
+    font-weight: 800;
 }
 
 .metric-card {
-    background: linear-gradient(145deg, #17251d, #0c130f);
+    background: linear-gradient(145deg, #14271e, #0b1510);
     padding: 22px;
     border-radius: 16px;
-    border: 1px solid #24633f;
-    box-shadow: 0 0 18px rgba(39, 220, 112, 0.10);
-    transition: 0.3s ease;
-}
-
-.metric-card:hover {
-    border-color: #45f28b;
-    box-shadow: 0 0 25px rgba(39, 220, 112, 0.25);
-    transform: translateY(-3px);
+    border: 1px solid #1d7047;
+    box-shadow: 0 0 18px rgba(0,255,128,0.12);
+    min-height: 110px;
 }
 
 .metric-label {
-    color: #91aa99;
+    color: #91b7a0;
     font-size: 14px;
 }
 
 .metric-value {
-    color: #53f394;
+    color: #5cff9b;
     font-size: 27px;
     font-weight: 800;
-    text-shadow: 0 0 12px rgba(83, 243, 148, 0.25);
+    margin-top: 8px;
 }
 
-[data-testid="stMetric"] {
-    background: linear-gradient(145deg, #17251d, #0c130f);
-    border: 1px solid #24583a;
-    padding: 16px;
-    border-radius: 14px;
-    box-shadow: 0 0 15px rgba(39, 220, 112, 0.08);
+div[data-testid="stDataFrame"] {
+    border: 1px solid #24583b;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
-[data-testid="stMetricValue"] {
-    color: #53f394;
+.stTextInput input,
+.stDateInput input,
+.stNumberInput input,
+.stSelectbox div[data-baseweb="select"] {
+    background: #102219 !important;
+    color: #e8f5ed !important;
+    border-color: #236b45 !important;
 }
 
-[data-testid="stMetricLabel"] {
-    color: #a9c1b1;
-}
-
-.stButton > button {
-    background: linear-gradient(90deg, #147a43, #20b965);
+.stButton button {
+    background: linear-gradient(90deg, #087b43, #19b765);
     color: white;
-    border: 1px solid #35d879;
-    border-radius: 9px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
 }
 
-.stButton > button:hover {
-    background: linear-gradient(90deg, #20a85c, #35e982);
-    color: #061109;
-    border-color: #65ffa5;
+.stButton button:hover {
+    background: #20c875;
+    color: white;
+    border: none;
 }
 
 hr {
-    border-color: #244332;
+    border-color: #24583b;
 }
 
-[data-testid="stDataFrame"] {
-    border: 1px solid #24583a;
+.stAlert {
+    background: #102219;
+    border: 1px solid #236b45;
     border-radius: 12px;
 }
 
-[data-testid="stAlert"] {
-    background: #111d16;
-    border: 1px solid #24583a;
-    border-radius: 12px;
-}
-
-[data-baseweb="select"] > div,
-[data-baseweb="input"] > div {
-    background-color: #111d16;
-    border-color: #24583a;
+[data-testid="stPlotlyChart"] {
+    background: #0b1510;
+    border: 1px solid #1d4931;
+    border-radius: 14px;
+    padding: 8px;
 }
 </style>
 """, unsafe_allow_html=True)
 
 
-# ---------------- CHART THEME ----------------
-def apply_dark_chart_theme(fig):
-    fig.update_layout(
-        template="plotly_dark",
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(13,23,17,0.85)",
-        font=dict(color="#dcebe1", family="Arial"),
-        title_font=dict(color="#f4fff7", size=18),
-        legend_title_font=dict(color="#c1d0c6"),
-        margin=dict(l=20, r=20, t=55, b=20),
-        xaxis=dict(
-            showgrid=True,
-            gridcolor="rgba(130,170,145,0.13)",
-            zerolinecolor="rgba(130,170,145,0.2)"
-        ),
-        yaxis=dict(
-            showgrid=True,
-            gridcolor="rgba(130,170,145,0.13)",
-            zerolinecolor="rgba(130,170,145,0.2)"
-        )
-    )
-    return fig
-
-
 # ---------------- DATABASE CONNECTION ----------------
-DB_PATH = Path(__file__).resolve().parent / "instance" / "greenleaf.db"
+base_dir = Path(__file__).resolve().parent
 
-if not DB_PATH.exists():
-    st.error(
-        "Database file not found. Please check the SQLite database location. "
-        f"Expected location: {DB_PATH}"
-    )
+possible_paths = [
+    base_dir / "instance" / "greenleaf.db",
+    base_dir / "greenleaf.db"
+]
+
+DB_PATH = next(
+    (path for path in possible_paths if path.exists()),
+    None
+)
+
+if DB_PATH is None:
+    st.error("Database file not found.")
+    st.write("Checked locations:")
+    for path in possible_paths:
+        st.code(str(path))
     st.stop()
 
 
 @st.cache_data(ttl=60)
 def load_data():
-    with sqlite3.connect(str(DB_PATH)) as connection:
-        products = pd.read_sql_query("SELECT * FROM products", connection)
-        sales = pd.read_sql_query("SELECT * FROM sales", connection)
-        sale_items = pd.read_sql_query("SELECT * FROM sale_items", connection)
-        suppliers = pd.read_sql_query("SELECT * FROM suppliers", connection)
+    connection = sqlite3.connect(str(DB_PATH))
+
+    try:
+        products = pd.read_sql_query(
+            "SELECT * FROM products", connection
+        )
+        sales = pd.read_sql_query(
+            "SELECT * FROM sales", connection
+        )
+        sale_items = pd.read_sql_query(
+            "SELECT * FROM sale_items", connection
+        )
+        suppliers = pd.read_sql_query(
+            "SELECT * FROM suppliers", connection
+        )
+    finally:
+        connection.close()
 
     return products, sales, sale_items, suppliers
 
 
-products, sales, sale_items, suppliers = load_data()
+try:
+    products, sales, sale_items, suppliers = load_data()
+except Exception as error:
+    st.error(f"Database loading error: {error}")
+    st.stop()
 
 
 # ---------------- DATA PREPARATION ----------------
 sales["sale_date"] = pd.to_datetime(
     sales["sale_date"], errors="coerce"
 )
+
 sales["total_amount"] = pd.to_numeric(
     sales["total_amount"], errors="coerce"
 ).fillna(0)
@@ -188,9 +196,11 @@ sales["total_amount"] = pd.to_numeric(
 products["unit_price"] = pd.to_numeric(
     products["unit_price"], errors="coerce"
 ).fillna(0)
+
 products["stock_qty"] = pd.to_numeric(
     products["stock_qty"], errors="coerce"
 ).fillna(0)
+
 products["reorder_level"] = pd.to_numeric(
     products["reorder_level"], errors="coerce"
 ).fillna(0)
@@ -198,9 +208,40 @@ products["reorder_level"] = pd.to_numeric(
 sale_items["quantity"] = pd.to_numeric(
     sale_items["quantity"], errors="coerce"
 ).fillna(0)
+
 sale_items["price"] = pd.to_numeric(
     sale_items["price"], errors="coerce"
 ).fillna(0)
+
+
+# ---------------- CHART THEME ----------------
+def apply_dark_chart_theme(fig):
+    fig.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="#0b1510",
+        plot_bgcolor="#0b1510",
+        font=dict(
+            color="#e8f5ed",
+            family="Arial"
+        ),
+        title_font=dict(
+            color="#5cff9b",
+            size=18
+        ),
+        legend=dict(
+            font=dict(color="#d9f5e3")
+        ),
+        margin=dict(l=30, r=30, t=60, b=30),
+        xaxis=dict(
+            gridcolor="#263d30",
+            zerolinecolor="#263d30"
+        ),
+        yaxis=dict(
+            gridcolor="#263d30",
+            zerolinecolor="#263d30"
+        )
+    )
+    return fig
 
 
 # ---------------- SIDEBAR ----------------
@@ -219,8 +260,9 @@ page = st.sidebar.radio(
 )
 
 st.sidebar.divider()
-st.sidebar.caption("GreenLeaf Grocers")
-st.sidebar.caption("Inventory & Sales Analytics")
+st.sidebar.markdown("### SYSTEM STATUS")
+st.sidebar.success("Database Connected")
+st.sidebar.caption("GreenLeaf Grocers | Analytics")
 
 
 # ---------------- HEADER ----------------
@@ -233,7 +275,7 @@ st.divider()
 if page == "Executive Overview":
 
     st.subheader("Executive Overview")
-    st.write("A data-driven snapshot of store performance.")
+    st.write("A real-time snapshot of store performance.")
 
     total_revenue = sales["total_amount"].sum()
     total_bills = len(sales)
@@ -247,10 +289,10 @@ if page == "Executive Overview":
     c1, c2, c3, c4 = st.columns(4)
 
     metrics = [
-        (c1, "Total Revenue", f"₹{total_revenue:,.2f}"),
-        (c2, "Total Bills", f"{total_bills:,}"),
-        (c3, "Products", f"{total_products:,}"),
-        (c4, "Suppliers", f"{total_suppliers:,}")
+        (c1, "TOTAL REVENUE", f"₹{total_revenue:,.2f}"),
+        (c2, "TOTAL BILLS", f"{total_bills:,}"),
+        (c3, "TOTAL PRODUCTS", f"{total_products:,}"),
+        (c4, "SUPPLIERS", f"{total_suppliers:,}")
     ]
 
     for col, label, value in metrics:
@@ -269,7 +311,6 @@ if page == "Executive Overview":
 
     left, right = st.columns(2)
 
-    # Revenue Trend
     with left:
         st.markdown("### Revenue Trend")
 
@@ -289,24 +330,21 @@ if page == "Executive Overview":
             )
 
             fig.update_traces(
-                line_color="#42e889",
-                line_width=3,
-                marker=dict(color="#8affb5", size=7)
+                line_color="#35e88b",
+                marker_color="#5cff9b",
+                line_width=3
             )
 
+            fig = apply_dark_chart_theme(fig)
             fig.update_layout(
                 xaxis_title="Date",
                 yaxis_title="Revenue (₹)"
             )
 
-            st.plotly_chart(
-                apply_dark_chart_theme(fig),
-                use_container_width=True
-            )
+            st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No sales data available.")
 
-    # Category Distribution
     with right:
         st.markdown("### Category Distribution")
 
@@ -324,31 +362,21 @@ if page == "Executive Overview":
                 hole=0.58,
                 title="Products by Category",
                 color_discrete_sequence=[
-                    "#35d879",
-                    "#1f9d59",
-                    "#8affb5",
-                    "#477b5c",
-                    "#b3f5c9",
-                    "#17633b"
+                    "#19b765", "#5cff9b", "#087b43",
+                    "#7ac99a", "#315d43", "#a1e8b7"
                 ]
             )
 
             fig.update_traces(
                 textposition="inside",
-                textinfo="percent+label",
-                marker=dict(
-                    line=dict(color="#0a100c", width=2)
-                )
+                textinfo="percent+label"
             )
 
-            st.plotly_chart(
-                apply_dark_chart_theme(fig),
-                use_container_width=True
-            )
+            fig = apply_dark_chart_theme(fig)
+            st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No product categories available.")
 
-    # Inventory Alerts
     st.markdown("### Inventory Alerts")
 
     if not low_stock.empty:
@@ -371,9 +399,7 @@ if page == "Executive Overview":
 elif page == "Sales Intelligence":
 
     st.subheader("Sales Intelligence")
-    st.caption(
-        "Track revenue and billing performance across a selected period."
-    )
+    st.write("Analyze revenue and billing performance over time.")
 
     valid_dates = sales["sale_date"].dropna()
 
@@ -392,7 +418,6 @@ elif page == "Sales Intelligence":
         )
 
         if isinstance(date_range, tuple) and len(date_range) == 2:
-
             start_date, end_date = date_range
 
             filtered = sales[
@@ -404,7 +429,7 @@ elif page == "Sales Intelligence":
             a, b, c = st.columns(3)
 
             a.metric(
-                "Revenue",
+                "Total Revenue",
                 f"₹{filtered['total_amount'].sum():,.2f}"
             )
 
@@ -419,14 +444,14 @@ elif page == "Sales Intelligence":
                 if not filtered.empty else "₹0.00"
             )
 
+            st.divider()
+
             trend = (
-                filtered.groupby(
-                    "sale_date", as_index=False
-                )["total_amount"].sum()
+                filtered.groupby("sale_date", as_index=False)
+                ["total_amount"].sum()
             )
 
             if not trend.empty:
-
                 fig = px.area(
                     trend,
                     x="sale_date",
@@ -435,26 +460,21 @@ elif page == "Sales Intelligence":
                 )
 
                 fig.update_traces(
-                    line_color="#42e889",
-                    fillcolor="rgba(53,216,121,0.18)"
+                    line_color="#35e88b",
+                    fillcolor="rgba(25,183,101,0.20)"
                 )
 
-                fig.update_layout(
-                    xaxis_title="Date",
-                    yaxis_title="Revenue (₹)"
-                )
+                fig = apply_dark_chart_theme(fig)
 
                 st.plotly_chart(
-                    apply_dark_chart_theme(fig),
+                    fig,
                     use_container_width=True
                 )
 
             st.markdown("### Sales Records")
 
             st.dataframe(
-                filtered.sort_values(
-                    "sale_date", ascending=False
-                ),
+                filtered,
                 use_container_width=True,
                 hide_index=True
             )
@@ -464,9 +484,7 @@ elif page == "Sales Intelligence":
 elif page == "Inventory Intelligence":
 
     st.subheader("Inventory Intelligence")
-    st.caption(
-        "Monitor stock levels, inventory value and expiry risk."
-    )
+    st.write("Monitor stock levels and inventory health.")
 
     low_stock = products[
         products["stock_qty"] <= products["reorder_level"]
@@ -478,8 +496,8 @@ elif page == "Inventory Intelligence":
 
     a, b, c = st.columns(3)
 
-    a.metric("Total Products", f"{len(products):,}")
-    b.metric("Low Stock Products", f"{len(low_stock):,}")
+    a.metric("Total Products", len(products))
+    b.metric("Low Stock Products", len(low_stock))
     c.metric("Inventory Value", f"₹{inventory_value:,.2f}")
 
     st.divider()
@@ -487,13 +505,11 @@ elif page == "Inventory Intelligence":
     st.markdown("### Stock by Category")
 
     stock_category = (
-        products.groupby(
-            "category", as_index=False
-        )["stock_qty"].sum()
+        products.groupby("category", as_index=False)
+        ["stock_qty"].sum()
     )
 
     if not stock_category.empty:
-
         fig = px.bar(
             stock_category,
             x="category",
@@ -501,30 +517,22 @@ elif page == "Inventory Intelligence":
             color="category",
             title="Available Stock by Category",
             color_discrete_sequence=[
-                "#35d879",
-                "#1f9d59",
-                "#8affb5",
-                "#477b5c",
-                "#b3f5c9",
-                "#17633b"
+                "#19b765", "#5cff9b", "#087b43",
+                "#7ac99a", "#315d43"
             ]
         )
 
-        fig.update_layout(
-            xaxis_title="Category",
-            yaxis_title="Available Units",
-            showlegend=False
-        )
+        fig = apply_dark_chart_theme(fig)
+        fig.update_layout(showlegend=False)
 
         st.plotly_chart(
-            apply_dark_chart_theme(fig),
+            fig,
             use_container_width=True
         )
 
     st.markdown("### Low Stock Products")
 
     if not low_stock.empty:
-
         st.dataframe(
             low_stock[
                 ["name", "category", "stock_qty", "reorder_level"]
@@ -532,11 +540,10 @@ elif page == "Inventory Intelligence":
             use_container_width=True,
             hide_index=True
         )
-
     else:
         st.success("No low-stock products.")
 
-    # Expiry Monitoring
+    st.divider()
     st.markdown("### Expiry Monitoring")
 
     if "expiry_date" in products.columns:
@@ -554,60 +561,36 @@ elif page == "Inventory Intelligence":
                 products["expiry_date"]
                 <= today + pd.Timedelta(days=30)
             )
-        ].copy()
+        ].sort_values("expiry_date")
 
         if not expiring.empty:
-
-            expiring["Expiry Status"] = expiring[
-                "expiry_date"
-            ].apply(
-                lambda date: (
-                    "Expired" if date < today
-                    else "Expiring Soon"
-                )
-            )
-
             st.dataframe(
                 expiring[
-                    [
-                        "name",
-                        "category",
-                        "stock_qty",
-                        "expiry_date",
-                        "Expiry Status"
-                    ]
+                    ["name", "category", "stock_qty", "expiry_date"]
                 ],
                 use_container_width=True,
                 hide_index=True
             )
-
         else:
-            st.success(
-                "No products expiring within 30 days."
-            )
+            st.success("No products expiring within 30 days.")
 
 
 # ---------------- PRODUCT PERFORMANCE ----------------
 elif page == "Product Performance":
 
     st.subheader("Product Performance")
-    st.caption(
-        "Identify best-selling products and revenue contributors."
-    )
+    st.write("Discover your best-selling products and revenue drivers.")
 
     if not sale_items.empty:
 
         item_revenue = sale_items.copy()
 
         item_revenue["revenue"] = (
-            item_revenue["quantity"]
-            * item_revenue["price"]
+            item_revenue["quantity"] * item_revenue["price"]
         )
 
         performance = (
-            item_revenue.groupby(
-                "product_id", as_index=False
-            )
+            item_revenue.groupby("product_id", as_index=False)
             .agg(
                 units_sold=("quantity", "sum"),
                 revenue=("revenue", "sum")
@@ -615,9 +598,7 @@ elif page == "Product Performance":
         )
 
         performance = performance.merge(
-            products[
-                ["product_id", "name", "category"]
-            ],
+            products[["product_id", "name", "category"]],
             on="product_id",
             how="left"
         )
@@ -627,71 +608,73 @@ elif page == "Product Performance":
             ascending=False
         )
 
-        # Top Selling Products
+        total_units = performance["units_sold"].sum()
+        total_product_revenue = performance["revenue"].sum()
+
+        a, b = st.columns(2)
+
+        a.metric("Total Units Sold", f"{total_units:,.0f}")
+        b.metric(
+            "Product Sales Revenue",
+            f"₹{total_product_revenue:,.2f}"
+        )
+
+        st.divider()
+
         st.markdown("### Top Selling Products")
 
-        top_units = performance.head(10).sort_values(
-            "units_sold"
+        top_products = (
+            performance.head(10)
+            .sort_values("units_sold")
         )
 
         fig = px.bar(
-            top_units,
+            top_products,
             x="units_sold",
             y="name",
             orientation="h",
             color="units_sold",
             title="Top 10 Products by Units Sold",
             color_continuous_scale=[
-                "#17633b",
-                "#35d879",
-                "#a6ffc5"
+                "#123b2c", "#19b765", "#5cff9b"
             ]
         )
 
-        fig.update_layout(
-            xaxis_title="Units Sold",
-            yaxis_title="Product",
-            coloraxis_showscale=False
-        )
+        fig = apply_dark_chart_theme(fig)
 
         st.plotly_chart(
-            apply_dark_chart_theme(fig),
+            fig,
             use_container_width=True
         )
 
-        # Product Revenue
         st.markdown("### Product Revenue Analysis")
 
-        top_revenue = performance.sort_values(
-            "revenue",
-            ascending=False
-        ).head(10)
+        revenue_data = (
+            performance.sort_values(
+                "revenue",
+                ascending=False
+            ).head(10)
+        )
 
-        revenue_fig = px.bar(
-            top_revenue,
+        fig = px.bar(
+            revenue_data,
             x="name",
             y="revenue",
             title="Top 10 Products by Revenue",
             color="revenue",
             color_continuous_scale=[
-                "#17633b",
-                "#35d879",
-                "#a6ffc5"
+                "#123b2c", "#19b765", "#5cff9b"
             ]
         )
 
-        revenue_fig.update_layout(
-            xaxis_title="Product",
-            yaxis_title="Revenue (₹)",
-            coloraxis_showscale=False
-        )
+        fig = apply_dark_chart_theme(fig)
 
         st.plotly_chart(
-            apply_dark_chart_theme(revenue_fig),
+            fig,
             use_container_width=True
         )
 
-        st.markdown("### Product Performance Details")
+        st.markdown("### Complete Product Performance")
 
         st.dataframe(
             performance,
@@ -706,6 +689,13 @@ elif page == "Product Performance":
 # ---------------- FOOTER ----------------
 st.divider()
 
-st.caption(
-    "GreenLeaf Grocers  |  Business Intelligence & Analytics"
+st.markdown(
+    """
+    <div style="text-align:center; padding:15px; color:#719780;">
+        🌿 <b style="color:#5cff9b;">GREENLEAF GROcers</b>
+        <br>
+        Inventory Management | Sales Analytics | Business Intelligence
+    </div>
+    """,
+    unsafe_allow_html=True
 )

@@ -44,7 +44,7 @@ The system helps manage products, inventory, suppliers, billing, sales reports, 
 - Interactive Charts and Filters
 
 ## 📊 Dashboard Preview
-
+![GreenLeaf Dashboard](screenshots/dashboard-overview.png)
 Explore the deployed Streamlit dashboard:
 
 https://greenleaf-grocers-dashboard.streamlit.app/

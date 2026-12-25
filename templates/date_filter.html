@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Date Range Sales Report - GreenLeaf</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8f4;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1, h2 {
+            color: #245c3a;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 8px 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background: #287a46;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #287a46;
+            color: white;
+        }
+
+        .summary {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary div {
+            background: #e8f4eb;
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #287a46;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌿 GreenLeaf Grocers</h1>
+        <h2>Date Range Sales Report</h2>
+
+        <a href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+        <hr>
+
+        <form method="GET">
+
+            <label>Start Date:</label>
+            <input type="date"
+                   name="start_date"
+                   value="{{ start_date }}"
+                   required>
+
+            <label>End Date:</label>
+            <input type="date"
+                   name="end_date"
+                   value="{{ end_date }}"
+                   required>
+
+            <button type="submit">Filter Sales</button>
+
+        </form>
+
+        {% if start_date and end_date %}
+
+        <div class="summary">
+
+            <div>
+                <h3>Total Revenue</h3>
+                <strong>₹{{ "%.2f"|format(total_revenue) }}</strong>
+            </div>
+
+            <div>
+                <h3>Total Bills</h3>
+                <strong>{{ total_bills }}</strong>
+            </div>
+
+        </div>
+
+        <h3>Sales Records</h3>
+
+        {% if sales %}
+
+        <table>
+            <tr>
+                <th>Bill ID</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Total Amount</th>
+            </tr>
+
+            {% for sale in sales %}
+            <tr>
+                <td>{{ sale.sale_id }}</td>
+                <td>{{ sale.sale_date }}</td>
+                <td>{{ sale.sale_time }}</td>
+                <td>₹{{ "%.2f"|format(sale.total_amount) }}</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+        {% else %}
+
+        <p>No sales found for this date range.</p>
+
+        {% endif %}
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

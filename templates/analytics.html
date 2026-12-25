@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard - GreenLeaf</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f4;
+            color: #26352b;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            background: #176b3a;
+            color: white;
+            padding: 24px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #e0f0e4;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #e3eee5;
+            color: #176b3a;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            color: #176b3a;
+            margin-bottom: 22px;
+        }
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 22px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            min-width: 0;
+        }
+
+        .chart-card h3 {
+            color: #176b3a;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .chart-card.wide {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card {
+                padding: 18px;
+            }
+
+            .chart-card.wide {
+                grid-column: auto;
+            }
+
+            .chart-container {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🌿 GreenLeaf Grocers</h1>
+        <p>Inventory & Sales Management System</p>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <h2 class="page-title">Analytics Dashboard</h2>
+
+    <div class="charts-grid">
+
+        <div class="chart-card wide">
+            <h3>Daily Sales Chart</h3>
+            <div class="chart-container">
+                <canvas id="dailyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Revenue Chart</h3>
+            <div class="chart-container">
+                <canvas id="monthlyChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-card">
+            <h3>Top 5 Selling Products</h3>
+            <div class="chart-container">
+                <canvas id="productChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="chart-data"
+         data-daily-labels="{{ daily_labels | tojson | forceescape }}"
+         data-daily-values="{{ daily_values | tojson | forceescape }}"
+         data-monthly-labels="{{ monthly_labels | tojson | forceescape }}"
+         data-monthly-values="{{ monthly_values | tojson | forceescape }}"
+         data-product-labels="{{ product_labels | tojson | forceescape }}"
+         data-product-values="{{ product_values | tojson | forceescape }}">
+    </div>
+
+</div>
+
+<script>
+    const chartData = document.getElementById('chart-data');
+
+    const dailyLabels = JSON.parse(chartData.dataset.dailyLabels);
+    const dailyValues = JSON.parse(chartData.dataset.dailyValues);
+
+    const monthlyLabels = JSON.parse(chartData.dataset.monthlyLabels);
+    const monthlyValues = JSON.parse(chartData.dataset.monthlyValues);
+
+    const productLabels = JSON.parse(chartData.dataset.productLabels);
+    const productValues = JSON.parse(chartData.dataset.productValues);
+
+    new Chart(document.getElementById('dailyChart'), {
+        type: 'line',
+        data: {
+            labels: dailyLabels,
+            datasets: [{
+                label: 'Daily Revenue (₹)',
+                data: dailyValues,
+                borderColor: '#176b3a',
+                backgroundColor: 'rgba(23,107,58,0.12)',
+                fill: true,
+                tension: 0.3,
+                borderWidth: 3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('monthlyChart'), {
+        type: 'bar',
+        data: {
+            labels: monthlyLabels,
+            datasets: [{
+                label: 'Monthly Revenue (₹)',
+                data: monthlyValues,
+                backgroundColor: '#4c956c',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    new Chart(document.getElementById('productChart'), {
+        type: 'bar',
+        data: {
+            labels: productLabels,
+            datasets: [{
+                label: 'Quantity Sold',
+                data: productValues,
+                backgroundColor: '#76a98a',
+                borderRadius: 6
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

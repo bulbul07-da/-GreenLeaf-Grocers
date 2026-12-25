@@ -44,9 +44,12 @@ The system helps manage products, inventory, suppliers, billing, sales reports, 
 - Interactive Charts and Filters
 
 ## 📊 Dashboard Preview
-![GreenLeaf Dashboard](screenshots/dashboard-overview.png)
-Explore the deployed Streamlit dashboard:
 
+The GreenLeaf Grocers dashboard features a premium dark emerald interface with interactive business analytics and visual reports.
+
+![GreenLeaf Grocers Dashboard](screenshots/dashboard-overview.png)
+
+**Explore the Live Dashboard:**  
 https://greenleaf-grocers-dashboard.streamlit.app/
 
 ## 🛠️ Technology Stack
@@ -84,6 +87,9 @@ GreenLeaf-Grocers/
 ├── models/
 ├── routes/
 ├── templates/
+│
+├── screenshots/
+│   └── dashboard-overview.png
 │
 ├── tests/
 │   └── test_app.py

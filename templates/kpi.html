@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KPI Dashboard - GreenLeaf</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f2;
+            color: #26352b;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #176b45;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718078;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #176b45;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 5px solid #176b45;
+        }
+
+        .card h3 {
+            color: #718078;
+            font-size: 15px;
+            margin-bottom: 18px;
+        }
+
+        .value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #176b45;
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: #718078;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 GreenLeaf Grocers</h1>
+    <h2>KPI Dashboard</h2>
+
+    <p class="subtitle">
+        Key Performance Indicators of your store.
+    </p>
+
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        ← Back to Dashboard
+    </a>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <div class="value">
+                ₹{{ "%.2f"|format(total_revenue) }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Total Bills</h3>
+            <div class="value">
+                {{ total_bills }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Average Bill Value</h3>
+            <div class="value">
+                ₹{{ "%.2f"|format(average_bill) }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Low Stock Products</h3>
+            <div class="value">
+                {{ low_stock }}
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        GreenLeaf Grocers | Business Performance Dashboard
+    </div>
+
+</div>
+
+</body>
+</html>

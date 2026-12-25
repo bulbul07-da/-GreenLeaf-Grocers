@@ -89,7 +89,7 @@ GreenLeaf-Grocers/
 ├── templates/
 │
 ├── screenshots/
-│   └── dashboard-overview.png
+│   └── dashboard.png
 │
 ├── tests/
 │   └── test_app.py

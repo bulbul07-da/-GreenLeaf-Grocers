@@ -47,7 +47,7 @@ The system helps manage products, inventory, suppliers, billing, sales reports, 
 
 The GreenLeaf Grocers dashboard features a premium dark emerald interface with interactive business analytics and visual reports.
 
-![GreenLeaf Grocers Dashboard](screenshots/dashboard-overview.png)
+![GreenLeaf Grocers Dashboard](screenshots/dashboard.png)
 
 **Explore the Live Dashboard:**  
 https://greenleaf-grocers-dashboard.streamlit.app/

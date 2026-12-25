@@ -1,41 +1,68 @@
-
 # 🌿 GreenLeaf Grocers
 
-### Inventory & Sales Management System
+### Inventory & Sales Management System with Business Intelligence Dashboard
 
-GreenLeaf Grocers is a Flask-based web application designed to manage grocery store operations, inventory, billing, sales reports, and business analytics.
+GreenLeaf Grocers is a comprehensive grocery store management solution built using Python and Flask, with an interactive Streamlit analytics dashboard.
 
-## 🚀 Features
+The system helps manage products, inventory, suppliers, billing, sales reports, and business performance through interactive visualizations and data-driven insights.
 
+## 🚀 Live Dashboard
+
+**Live Demo:** https://greenleaf-grocers-dashboard.streamlit.app/
+
+**GitHub Repository:** https://github.com/bulbul07-da/-GreenLeaf-Grocers
+
+## ✨ Key Features
+
+### 1. Inventory Management
+- Product Management (Add, Edit, Delete, Search)
+- Stock Management
+- Low Stock Alerts
+- Near-Expiry and Expired Product Tracking
+- Supplier Management
+- CSV Import and Export
+- Slow-Moving Products Analysis
+
+### 2. Billing & Sales Management
 - Admin and Cashier Login
 - Role-Based Access Control
-- Product Management (Add, Edit, Delete, Search)
-- Inventory and Stock Management
-- Low Stock and Near-Expiry Alerts
-- Expired Products Report
-- Billing System with Automatic Stock Deduction
+- Billing System
+- Automatic Stock Deduction
 - Printable Customer Receipts
 - Daily and Monthly Sales Reports
-- Top 10 Selling Products Report
-- Category-Wise Sales Report
-- Inventory Summary Dashboard
-- Analytics Dashboard with Charts
-- CSV Import and Export
-- Supplier Management
-- Slow-Moving Products Report
-- KPI Dashboard
-- Date-Range Sales Report
+- Category-Wise Sales Reports
+- Top 10 Selling Products
 
-## 🛠️ Technologies Used
+### 3. Business Analytics Dashboard
+- Executive Overview
+- Revenue Trend Analysis
+- Category Distribution
+- Sales Intelligence
+- Inventory Intelligence
+- Product Performance Analysis
+- KPI Monitoring
+- Interactive Charts and Filters
 
-- Python
-- Flask
-- Flask-SQLAlchemy
-- SQLite
-- HTML
-- CSS
-- JavaScript
-- Chart.js
+## 📊 Dashboard Preview
+
+Explore the deployed Streamlit dashboard:
+
+https://greenleaf-grocers-dashboard.streamlit.app/
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend Programming |
+| Flask | Web Application Framework |
+| Flask-SQLAlchemy | Database ORM |
+| SQLite | Database Management |
+| Streamlit | Interactive Analytics Dashboard |
+| Pandas | Data Processing |
+| Plotly | Data Visualization |
+| HTML & CSS | Frontend Design |
+| JavaScript | Interactive Functionality |
+| Chart.js | Analytics Charts |
 
 ## 📂 Project Structure
 
@@ -45,24 +72,46 @@ GreenLeaf-Grocers/
 ├── app.py
 ├── database.py
 ├── seed_data.py
+├── streamlit_app.py
+├── requirements.txt
+│
+├── .streamlit/
+│   └── config.toml
+│
+├── instance/
+│   └── greenleaf.db
+│
 ├── models/
 ├── routes/
 ├── templates/
+│
 ├── tests/
 │   └── test_app.py
-├── README.md
-└── requirements.txt
+│
+└── README.md
 ```
 
-## ⚙️ Installation and Setup
+## ⚙️ Installation & Setup
 
-1. Clone or download the project.
-2. Open the project folder in VS Code.
-3. Create and activate a virtual environment.
+### 1. Clone Repository
+
+```bash
+git clone https://github.com/bulbul07-da/-GreenLeaf-Grocers.git
+```
+
+### 2. Navigate to Project
+
+```bash
+cd -GreenLeaf-Grocers
+```
+
+### 3. Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
+
+### 4. Activate Environment
 
 Windows PowerShell:
 
@@ -70,49 +119,67 @@ Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-4. Install dependencies:
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-5. Run the application:
+### 6. Run Flask Application
 
 ```bash
 python app.py
 ```
 
-6. Open your browser and visit:
+Open:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## 🔐 Default Login Credentials
+### 7. Run Streamlit Dashboard
 
-**Admin**
-- Username: admin
-- Password: Admin@123
+```bash
+streamlit run streamlit_app.py
+```
 
-**Cashier**
-- Username: cashier
-- Password: Cashier@123
+## 🧪 Testing
 
-Change default credentials before any real-world deployment.
+The project includes automated unit tests.
 
-## 🧪 Running Tests
-
-Run the following command in the terminal:
+Run:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-## 📊 Database
+**Test Status:** 10/10 tests passed in the local test run.
 
-The application uses SQLite with Flask-SQLAlchemy for storing users, products, suppliers, sales, and billing information.
+## 🗄️ Database
 
-## 👩‍💻 Project
+The project uses SQLite and Flask-SQLAlchemy to manage:
+
+- Users
+- Products
+- Suppliers
+- Sales
+- Sale Items
+
+The Streamlit dashboard reads the database to generate business insights and visual reports.
+
+The deployed dashboard currently uses sample project data.
+
+## 🎯 Project Objectives
+
+- Simplify grocery store operations.
+- Improve inventory monitoring.
+- Automate billing and stock updates.
+- Track sales and revenue performance.
+- Generate meaningful business insights.
+- Support data-driven decision-making.
+
+## 👩‍💻 Developer
 
 **GreenLeaf Grocers – Inventory & Sales Management System**
 
+Developed using Python, Flask, SQLite, Streamlit, Pandas, and Plotly.

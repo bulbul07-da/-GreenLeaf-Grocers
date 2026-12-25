@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slow Moving Products - GreenLeaf</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f2;
+            color: #26352b;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        h1, h2 {
+            color: #176b45;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #176b45;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 10px 5px 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #e3e9e3;
+            text-align: left;
+        }
+
+        th {
+            background: #e8f3e9;
+            color: #176b45;
+        }
+
+        .status {
+            color: #b83c3c;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: #718078;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌿 GreenLeaf Grocers</h1>
+    <h2>Slow-Moving Products Report</h2>
+
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        ← Back to Dashboard
+    </a>
+
+    <p>
+        Products with low or zero sales during the last 30 days.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Current Stock</th>
+                <th>Units Sold (Last 30 Days)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for product, total_sold in products %}
+            <tr>
+                <td>{{ product.product_id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.category }}</td>
+                <td>{{ product.stock_qty }}</td>
+                <td>{{ total_sold }}</td>
+                <td class="status">
+                    {% if total_sold == 0 %}
+                        No Sales
+                    {% else %}
+                        Low Sales
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="empty">
+                    No products found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

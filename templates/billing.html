@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing System - GreenLeaf Grocers</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f4;
+            color: #26352b;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            background: #176b3a;
+            color: white;
+            padding: 24px 30px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #e0f0e4;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .nav-btn {
+            background: #e3eee5;
+            color: #176b3a;
+            padding: 11px 17px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .billing-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #176b3a;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            padding: 18px;
+            background: #f7faf7;
+            border: 1px solid #e1eae2;
+            border-radius: 9px;
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #34483a;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd8ce;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #176b3a;
+        }
+
+        .discount-section {
+            max-width: 300px;
+            margin-top: 25px;
+            margin-bottom: 22px;
+        }
+
+        .btn {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            background: #e3eee5;
+            color: #176b3a;
+        }
+
+        .generate-btn {
+            width: 100%;
+            background: #176b3a;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .generate-btn:hover {
+            background: #10532c;
+        }
+
+        .remove-btn {
+            background: #ffe9e9;
+            color: #c0392b;
+            padding: 8px 12px;
+            margin-top: 12px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            background: #e5f5e9;
+            color: #176b3a;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .billing-card {
+                padding: 20px;
+            }
+
+            .product-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🌿 GreenLeaf Grocers</h1>
+        <p>Inventory & Sales Management System</p>
+    </div>
+
+    <div class="navigation">
+        <a href="{{ url_for('dashboard') }}" class="nav-btn">
+            ← Dashboard
+        </a>
+
+        <a href="{{ url_for('products.product_list') }}" class="nav-btn">
+            Manage Products
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="billing-card">
+
+        <h2>Customer Billing System</h2>
+        <p class="subtitle">Select products and enter quantities to generate a bill.</p>
+
+        <form method="POST">
+
+            <h3 style="margin-bottom: 15px;">Select Products</h3>
+
+            <div id="product-rows">
+
+                <div class="product-row">
+
+                    <div>
+                        <label>Select Product</label>
+
+                        <select name="product_id" required>
+                            <option value="">Choose Product</option>
+
+                            {% for product in products %}
+                            <option value="{{ product.product_id }}">
+                                {{ product.name }} - ₹{{ product.unit_price }}
+                                (Stock: {{ product.stock_qty }})
+                            </option>
+                            {% endfor %}
+
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Quantity</label>
+
+                        <input type="number"
+                               name="quantity"
+                               min="1"
+                               placeholder="Enter quantity"
+                               required>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <button type="button"
+                    class="btn add-btn"
+                    onclick="addProductRow()">
+                + Add Another Product
+            </button>
+
+            <div class="discount-section">
+                <label>Discount (₹)</label>
+
+                <input type="number"
+                       name="discount"
+                       min="0"
+                       step="0.01"
+                       value="0">
+            </div>
+
+            <button type="submit" class="btn generate-btn">
+                Generate Bill
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    function addProductRow() {
+
+        const container = document.getElementById("product-rows");
+
+        const firstRow = container.querySelector(".product-row");
+
+        const newRow = firstRow.cloneNode(true);
+
+        newRow.querySelector("select").value = "";
+        newRow.querySelector("input").value = "";
+
+        const removeButton = document.createElement("button");
+
+        removeButton.type = "button";
+        removeButton.className = "btn remove-btn";
+        removeButton.textContent = "Remove Product";
+
+        removeButton.onclick = function() {
+            newRow.remove();
+        };
+
+        newRow.appendChild(removeButton);
+
+        container.appendChild(newRow);
+    }
+</script>
+
+</body>
+</html>

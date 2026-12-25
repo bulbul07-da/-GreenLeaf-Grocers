@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Summary - GreenLeaf</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f4;
+            color: #26352b;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: #176b3a;
+            color: white;
+            padding: 24px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #e0f0e4;
+        }
+
+        .back-btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #e3eee5;
+            color: #176b3a;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-bottom: 22px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #176b3a;
+            margin-bottom: 22px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .metric {
+            background: #f5faf6;
+            border: 1px solid #e2eee5;
+            border-left: 5px solid #176b3a;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .metric h3 {
+            color: #53675a;
+            font-size: 15px;
+            margin-bottom: 14px;
+        }
+
+        .metric p {
+            color: #176b3a;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .metric.low {
+            border-left-color: #e09b31;
+        }
+
+        .metric.low p {
+            color: #c17b19;
+        }
+
+        .metric.near {
+            border-left-color: #d69e36;
+        }
+
+        .metric.near p {
+            color: #b7791f;
+        }
+
+        .metric.expired {
+            border-left-color: #c0392b;
+        }
+
+        .metric.expired p {
+            color: #c0392b;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .summary-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>🌿 GreenLeaf Grocers</h1>
+        <p>Inventory & Sales Management System</p>
+    </div>
+
+    <a href="{{ url_for('dashboard') }}" class="back-btn">
+        ← Back to Dashboard
+    </a>
+
+    <div class="summary-card">
+
+        <h2>Inventory Summary Dashboard</h2>
+
+        <div class="metrics">
+
+            <div class="metric">
+                <h3>Total Products</h3>
+                <p>{{ total_products }}</p>
+            </div>
+
+            <div class="metric">
+                <h3>Total Stock Available</h3>
+                <p>{{ total_stock }}</p>
+            </div>
+
+            <div class="metric low">
+                <h3>Low Stock Products</h3>
+                <p>{{ low_stock_count }}</p>
+            </div>
+
+            <div class="metric near">
+                <h3>Near Expiry Products</h3>
+                <p>{{ near_expiry_count }}</p>
+            </div>
+
+            <div class="metric expired">
+                <h3>Expired Products</h3>
+                <p>{{ expired_count }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
